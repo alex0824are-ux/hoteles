@@ -1,0 +1,488 @@
+/* =========================
+   PALETA DE COLORES
+========================= */
+:root {
+    --color-primario: #e74c3c;   /* Rojo fuerte */
+    --color-secundario: #2c2c2c; /* Gris oscuro */
+    --color-texto: #ffffff;      /* Blanco */
+    --color-fondo: #1a1a1a;      /* Fondo negro/gris muy oscuro */
+    --color-gris: #2f2f2f;       /* Gris intermedio */
+    --color-gris-claro: #3d3d3d; /* Gris claro */
+}
+
+/* =========================
+   ESTILOS GENERALES
+========================= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+main, .contenido-principal {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+.site-header {
+    background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+    color: var(--color-texto);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.6);
+}
+.site-header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.site-navbar {
+    background: var(--color-secundario);
+    padding: 12px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+.site-navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.site-navbar ul li {
+    margin: 5px 12px;
+}
+.site-navbar ul li a {
+    color: var(--color-texto);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+}
+.site-navbar ul li a:hover,
+.site-navbar ul li a.activo {
+    background: var(--color-primario);
+    color: var(--color-texto);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.site-footer {
+    background: var(--color-secundario);
+    color: #bbbbbb;
+    text-align: center;
+    padding: 18px;
+    margin-top: auto;
+    font-size: 14px;
+    border-top: 3px solid var(--color-primario);
+}
+.site-footer p {
+    margin: 4px 0;
+}
+
+/* =========================
+   BOTONES (UNIFICADOS)
+========================= */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    color: #fff;
+    margin: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+}
+.btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.btn-agregar  { background: #28a745; }
+.btn-editar   { background: #007bff; }
+.btn-eliminar { background: #dc3545; }
+.btn-volver   { background: #ef03f3; }
+.btn-guardar  { background: #f47a0f; width: 100%; }
+.btn-apariencia { background: #2980b9; }
+
+/* =========================
+   TABLAS (UNIFICADAS)
+========================= */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-gris);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+.tabla th {
+    background: var(--color-primario);
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.tabla td {
+    padding: 8px 10px;
+    text-align: center;
+    color: #fff;
+}
+.tabla tr:nth-child(even) { background: var(--color-gris-claro); }
+.tabla tr:hover { background: rgba(231, 76, 60, 0.3); }
+
+/* =========================
+   FORMULARIOS (UNIFICADOS)
+========================= */
+.formulario {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    background: var(--color-secundario);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    color: #fff;
+}
+
+.formulario h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--color-primario);
+    font-size: 22px;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #ddd;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #444;
+    color: #fff;
+    outline: none;
+    transition: background 0.3s, border 0.3s;
+}
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    background: #555;
+    border: 1px solid var(--color-primario);
+}
+
+/* Botón dentro de formulario */
+.formulario button {
+    width: 100%;
+    padding: 12px;
+    background: var(--color-primario);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+.formulario button:hover {
+    background: #c0392b;
+    transform: scale(1.02);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .site-navbar ul { flex-direction: column; align-items: center; }
+    .site-navbar ul li { margin: 8px 0; }
+    .site-header h1 { font-size: 22px; }
+    .formulario { padding: 15px; }
+}
+/* =========================
+   ESTADOS DE HABITACIÓN
+========================= */
+.estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.estado.ocupada {
+    background: #e74c3c; /* Rojo */
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.5);
+}
+
+.estado.limpieza {
+    background: #f39c12; /* Amarillo/naranja */
+    color: #000;
+    box-shadow: 0 2px 6px rgba(243, 156, 18, 0.5);
+}
+
+.estado.disponible {
+    background: #2ecc71; /* Verde */
+    box-shadow: 0 2px 6px rgba(46, 204, 113, 0.5);
+}
+/* =========================
+   MÉTODOS DE PAGO (Badges)
+========================= */
+.pago {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    min-width: 70px;
+    text-align: center;
+}
+
+.pago.efectivo {
+    background: #27ae60; /* Verde */
+    box-shadow: 0 2px 6px rgba(39, 174, 96, 0.5);
+}
+
+.pago.visa {
+    background: #2980b9; /* Azul */
+    box-shadow: 0 2px 6px rgba(41, 128, 185, 0.5);
+}
+
+.pago.yape {
+    background: #8e44ad; /* Morado */
+    box-shadow: 0 2px 6px rgba(142, 68, 173, 0.5);
+}
+
+.pago.plin {
+    background: #f39c12; /* Amarillo/Naranja */
+    color: #000;
+    box-shadow: 0 2px 6px rgba(243, 156, 18, 0.5);
+}
+/* =========================
+/* =========================
+   LOGIN PAGE
+========================= */
+.login-body {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)),
+                url("../img/fondo.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form {
+    background: rgba(44, 44, 44, 0.95);
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    width: 100%;
+    max-width: 400px;
+    color: #fff;
+}
+
+.login-form h2 {
+    color: var(--color-primario);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.login-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+    background: #333;
+    color: #fff;
+    outline: none;
+}
+
+.login-form input:focus {
+    background: #444;
+    border: 1px solid var(--color-primario);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: var(--color-primario);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-login:hover {
+    background: #c0392b;
+    transform: scale(1.03);
+}
+
+.login-form p {
+    margin-top: 15px;
+    color: #ff7675;
+    text-align: center;
+}
+/* =========================
+   BOTONES ESPECÍFICOS (BOLETA Y DISPONIBLE)
+========================= */
+.btn-boleta {
+    background: #007bff !important; /* Azul */
+    color: #fff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin: 4px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    animation: boletaPulse 1.8s infinite;
+}
+.btn-boleta:hover {
+    background: #0056b3 !important;
+    transform: scale(1.05);
+}
+
+/* Animación de “pulso” */
+@keyframes boletaPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(0,123,255,0.5); }
+    70%  { box-shadow: 0 0 0 8px rgba(0,123,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,123,255,0); }
+}
+
+/* Botón para marcar habitación como disponible */
+.btn-disponible {
+    background: #28a745 !important; /* Verde */
+    color: #fff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin: 4px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+.btn-disponible:hover {
+    background: #1e7e34 !important;
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   TABLAS — Ajustes visuales extra
+========================= */
+.tabla td {
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 10px;
+}
+
+/* Mejor alineación de botones dentro de celdas */
+.tabla td .btn {
+    margin: 3px 5px;
+    display: inline-block;
+}
+/* =========================
+   CONTENEDOR DE TABLAS (scroll horizontal si es necesario)
+========================= */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;       /* Evita desbordamiento */
+    overflow-y: hidden;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Ajuste visual para tablas dentro del contenedor */
+.tabla {
+    min-width: 900px;       /* Previene que se compriman demasiado */
+}
+/* =========================
+   AJUSTE PARA TABLAS GRANDES (ver.php)
+========================= */
+.tabla-wrapper {
+    width: 100%;
+    overflow-x: auto;       /* Scroll horizontal si es necesario */
+    overflow-y: hidden;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Mantiene las celdas alineadas en una sola fila */
+.tabla th,
+.tabla td {
+    white-space: nowrap;    /* Evita salto de línea dentro de celdas */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Ajuste de ancho mínimo para que no se comprima */
+.tabla {
+    width: 100%;
+    min-width: 950px;
+    table-layout: auto;
+}
+
+/* Espaciado y proporción más limpia para botones en celdas */
+.tabla td .btn,
+.tabla td .btn-boleta,
+.tabla td .btn-disponible {
+    margin: 3px 6px;
+    display: inline-block;
+}
+
+/* Mejor scroll visual (borde suave al desplazarse) */
+.tabla-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+.tabla-wrapper::-webkit-scrollbar-thumb {
+    background: var(--color-primario);
+    border-radius: 4px;
+}
